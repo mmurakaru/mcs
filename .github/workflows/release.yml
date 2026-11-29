@@ -19,16 +19,16 @@ jobs:
         include:
           - os: macos-14
             target: macos-arm64
-          - os: macos-13
+          - os: macos-15-intel
             target: macos-x64
           - os: ubuntu-latest
             target: linux-x64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Set up OCaml
-        uses: ocaml/setup-ocaml@v3
+        uses: ocaml/setup-ocaml@v3.9.1
         with:
           ocaml-compiler: "5.5"
 
@@ -53,7 +53,7 @@ jobs:
           chmod +x "dist/mcs-${{ matrix.target }}"
 
       - name: Upload to release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.4
         with:
           files: dist/mcs-${{ matrix.target }}
           # tags with a pre-release suffix (e.g. v0.1.0-rc.1) publish as a prerelease
