@@ -53,7 +53,7 @@ jobs:
           chmod +x "dist/mcs-${{ matrix.target }}"
 
       - name: Upload to release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: dist/mcs-${{ matrix.target }}
           # tags with a pre-release suffix (e.g. v0.1.0-rc.1) publish as a prerelease
